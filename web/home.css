@@ -242,3 +242,17 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
 .rv-dots{display:flex;gap:7px}.rv-dots button{width:7px;height:7px;border-radius:50%;background:#d8cbb3;transition:width .4s var(--ease),background .3s}
 .rv-dots button.on{width:24px;border-radius:6px;background:var(--gold)}
 .h-end,.h-shop .bar{background:var(--deep)!important}
+
+/* phone: concerns as a compact 2-column grid, all visible at once, easy to tap */
+@media(max-width:700px){
+  .h-row{padding:60px 0 20px}
+  .row-h{padding:0 16px 24px;gap:12px}
+  .row-h h2{font-size:clamp(32px,9vw,44px)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;overflow:visible;padding:0 12px;scroll-snap-type:none}
+  .cc{flex:none;gap:8px;opacity:1!important;transform:none!important}
+  .cc .im{aspect-ratio:4/3;border-radius:10px}
+  .cc .nm{font-size:17px;gap:8px;align-items:center}
+  .cc .nm small{font-size:9.5px}
+  .cc:active .im img{transform:scale(.97)}
+  .row-f{padding:18px 16px 0}.row-f span{display:none}.row-f{justify-content:center}
+}
