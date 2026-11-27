@@ -243,16 +243,16 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
 .rv-dots button.on{width:24px;border-radius:6px;background:var(--gold)}
 .h-end,.h-shop .bar{background:var(--deep)!important}
 
-/* phone: concerns as a compact 2-column grid, all visible at once, easy to tap */
+/* phone: keep the horizontal scroll, but smaller cards so ~2.5 show at once and are easy to tap */
 @media(max-width:700px){
   .h-row{padding:60px 0 20px}
   .row-h{padding:0 16px 24px;gap:12px}
   .row-h h2{font-size:clamp(32px,9vw,44px)}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;overflow:visible;padding:0 12px;scroll-snap-type:none}
-  .cc{flex:none;gap:8px;opacity:1!important;transform:none!important}
-  .cc .im{aspect-ratio:4/3;border-radius:10px}
-  .cc .nm{font-size:17px;gap:8px;align-items:center}
-  .cc .nm small{font-size:9.5px}
+  .row{gap:10px;padding:0 14px 6px;scroll-padding-inline:14px;scroll-snap-type:x mandatory}
+  .cc{flex:0 0 38vw;gap:8px}
+  .cc .im{aspect-ratio:4/5;border-radius:10px}
+  .cc .nm{font-size:16px;gap:6px;align-items:center}
+  .cc .nm small{font-size:9px}
   .cc:active .im img{transform:scale(.97)}
-  .row-f{padding:18px 16px 0}.row-f span{display:none}.row-f{justify-content:center}
+  .row-f{padding:16px 16px 0}.row-f span{font-size:12px}
 }
