@@ -6,7 +6,7 @@
 <body data-page="treatments"><main>
 <section class="phead green"><div class="t"><span class="crumbs"><a href="index.html">Home</a> / Treatments</span><h1>Our <em>treatments</em></h1><p id="pageLead"></p>
   <div class="chips" id="jump" style="margin-top:8px"></div></div>
-  <div class="img"><img src="../assets/tx/2026_11_sublime-medispa-clinic-ottawa.webp" alt="The Sublime MediSpa clinic"></div></section>
+  <div class="img"><img src="../assets/stock/facial.jpg" alt="A facial treatment"></div></section>
 <div id="groups"></div>
 <section class="mission"><span class="mono">Not sure where to start?</span><p class="serif">Every plan starts with a free consultation and a VISIA skin analysis, so we recommend only what your skin needs.</p><a class="btn light" href="book.html#consult" style="margin-top:22px">Book a free consultation</a></section>
 </main>
@@ -19,7 +19,7 @@ const HUB={"Laser & light":"laser-treatments","Skin care":"skin-care"};
 const short={};["skin-care","laser-treatments"].forEach(h=>{const b=S.pageData(h)?.blocks||[];b.forEach((x,i)=>{if(x.t==="h3"&&b[i+1]?.t==="p")short[x.x.toLowerCase().replace(/[®]/g,"")]=b[i+1].x})});
 const blurb=(s)=>{const n=nameOf(s).toLowerCase();const k=Object.keys(short).find(k=>k.includes(n)||n.includes(k));const t=k?short[k]:(S.pageData(s)?.desc||"");return t.length>150?t.slice(0,t.lastIndexOf(" ",150))+"…":t};
 const groups=Object.entries(TX);
-document.getElementById("jump").innerHTML=groups.map(([g],i)=>`<a class="chip" href="#g${i}" style="color:#f5eee4;border-color:#55685c">${g}</a>`).join("");
+document.getElementById("jump").innerHTML=groups.map(([g],i)=>`<a class="chip" href="#g${i}">${g}</a>`).join("");
 document.getElementById("groups").innerHTML=groups.map(([g,l],i)=>`<div class="sec-label" id="g${i}"><h2>${g==="More"?"Injectables <em>& more</em>":g.replace("&","<em>&")+(g.includes("&")?"</em>":"")}</h2>${HUB[g]?`<span class="mono">${l.length} treatments</span>`:""}</div>
 <section class="cards">${l.map(([s])=>`<a href="${txUrl(s)}"${s==="sugared"?' rel="noopener" target="_blank"':""}><div class="ph"><img loading="lazy" src="${IMG[s]||"../assets/stock/cream.jpg"}" alt=""></div><div class="tx"><b>${esc(nameOf(s))}</b><p>${esc(s==="sugared"?"Sugaring hair removal by Maggie, booked separately through Square.":blurb(s))}</p><span class="go">${s==="sugared"?"Book with Maggie ↗":"Learn more →"}</span></div></a>`).join("")}</section>`).join("");
 </script></body></html>

@@ -770,3 +770,4 @@ html.has-cursor .ring{display:none!important}
 :root{--deep:#162c22}
 html.intro::before,#intro,.mnav,.mission,footer,.fine,.how .txt,.mega-cta,.art .side .card,.tier.hi,.four.green>div,.duo>.green,.duo .green,.phead.green:has(.img),.ann{background:var(--deep)!important}
 .gc .card-v{background:linear-gradient(135deg,#162c22,#1f3a2d 60%,#2c4a3b)!important}
+.phead.side .chip{background:var(--cell)!important;color:var(--green)!important;backdrop-filter:none}.phead.side .chip:hover{background:var(--accent)!important;color:#f5eee4!important}.phead.side .chips{justify-content:flex-start}
