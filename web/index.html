@@ -86,9 +86,9 @@
 </aside>
 <div class="ring" id="ring"><span>Explore</span></div>
 
-<script src="content.js?v=2"></script>
+<script src="content.js?v=3"></script>
 <script src="products.js?v=2"></script>
-<script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=2"></script><script src="sublime.js?v=17"></script><script src="track.js?v=4"></script>
+<script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=3"></script><script src="sublime.js?v=17"></script><script src="track.js?v=4"></script>
 <script src="finder.js"></script>
 <script>
 const {esc,money,PBY,pimg,txUrl,nameOf}=S;
@@ -96,7 +96,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- hero slides: edit this list to rotate what the clinic is promoting ---------- */
 const SLIDES=SITE.slides.map(s=>({tag:SITE.esc(s.tag),title:SITE.rich(s.title),sub:SITE.esc(s.sub),img:s.img,alt:s.alt,cta:[SITE.esc(s.cta),s.link],alt2:s.cta2?[SITE.esc(s.cta2),s.link2]:null})); // edited in /admin → Banners
-const DUR=6500,slidesEl=document.getElementById("slides"),bars=document.getElementById("bars");
+const DUR=5500,slidesEl=document.getElementById("slides"),bars=document.getElementById("bars");
 const wordsOf=html=>html.split(/(<i>.*?<\/i>|\s+)/).filter(Boolean).map(w=>/^\s+$/.test(w)?w:`<span class="w"><span>${w}</span></span>`).join("");
 slidesEl.innerHTML=SLIDES.map((s,i)=>`<div class="sl" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" aria-hidden="${i?"true":"false"}">
   <img src="${s.img}" alt="${esc(s.alt)}"${i?' loading="lazy"':''}>
@@ -156,7 +156,7 @@ const rvS=document.getElementById("rvStage"),rvD=document.getElementById("rvDots
 rvS.innerHTML=REV.map(([q,n],i)=>`<figure class="rvw${i?"":" on"}"><blockquote>“${q}”</blockquote><cite>${n} · Google review</cite></figure>`).join("");
 rvD.innerHTML=REV.map((r,i)=>`<button aria-label="Review ${i+1}"${i?"":' class="on"'}></button>`).join("");
 let rv=0,rvT;const rvs=[...rvS.children],rvb=[...rvD.children];
-function rvGo(i){rv=(i+REV.length)%REV.length;rvs.forEach((f,j)=>f.classList.toggle("on",j===rv));rvb.forEach((b,j)=>b.classList.toggle("on",j===rv));clearTimeout(rvT);if(!reduce)rvT=setTimeout(()=>rvGo(rv+1),7000)}
+function rvGo(i){rv=(i+REV.length)%REV.length;rvs.forEach((f,j)=>f.classList.toggle("on",j===rv));rvb.forEach((b,j)=>b.classList.toggle("on",j===rv));clearTimeout(rvT);if(!reduce)rvT=setTimeout(()=>rvGo(rv+1),6000)}
 rvb.forEach((b,j)=>b.onclick=()=>rvGo(j));document.getElementById("rvPrev").onclick=()=>rvGo(rv-1);document.getElementById("rvNext").onclick=()=>rvGo(rv+1);
 rvS.addEventListener("mouseenter",()=>clearTimeout(rvT));rvS.addEventListener("mouseleave",()=>rvGo(rv));
 rvGo(0);
