@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Treatment · Sublime MediSpa</title><meta name="description" content="">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=21"></head>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=26"></head>
 <body data-page="treatments"><main id="main"></main>
-<script src="content.js"></script><script src="products.js?v=2"></script><script src="shop-config.js?v=1"></script><script src="sublime.js?v=8"></script>
+<script src="content.js"></script><script src="products.js?v=2"></script><script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=2"></script><script src="sublime.js?v=15"></script><script src="track.js?v=2"></script>
 <script>
 const {TX,IMG,txUrl,esc,nameOf,PBY,pcard,VAGARO}=S;
 const slug=new URLSearchParams(location.search).get("p")||"laser-treatments/laser-hair-removal";
@@ -37,7 +37,7 @@ if(!pg){main.innerHTML=`<section class="phead solo"><div class="t"><h1>Not <em>f
 else{
   document.title=`${name} · Sublime MediSpa`;document.querySelector('meta[name=description]').content=pg.desc;
   const {body,faq}=S.splitPage(pg.blocks);
-  const html=S.renderBlocks(body);
+  const html=S.renderBlocks(body,{prices:(window.SITE&&SITE.prices[slug])||null});
   const priced=/class="prices"/.test(html);
   const heads=[...html.matchAll(/<h2 class="c-h2">(.*?)<\/h2>/g)].map(m=>m[1]).slice(0,6);
   let k=0;const htmlA=html.replace(/<h2 class="c-h2">/g,()=>`<h2 class="c-h2" id="s${k++}">`);

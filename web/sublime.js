@@ -47,15 +47,23 @@ document.body.insertAdjacentHTML("afterbegin", `
   <a href="index.html">Home</a><a href="treatments.html">Treatments</a><a href="concerns.html">Skin concerns</a><a href="shop.html">Shop</a><a href="memberships.html">Memberships</a><a href="packages.html">Packages</a><a href="promotions.html">Promotions</a><a href="gift-cards.html">Gift cards</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a>
   <a class="btn light" href="book.html" style="margin-top:24px;align-self:flex-start">Book a consultation</a></div>`);
 
-/* ---------- footer ---------- */
-document.body.insertAdjacentHTML("beforeend", `
+/* ---------- newsletter sign-up (spec D7) ----------
+   CASL: the consent box starts unticked and the button stays off until it's ticked.
+   Local only for now (like tracking): sign-ups are kept in this browser for Studio. Hidden on the public build
+   until /api/subscribe exists, so nobody signs up to a list that can't receive email yet. */
+const NL_ON = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !!window.SUBLIME_EMAIL;
+const NL_TEXT = "Yes, send me Sublime MediSpa offers and skin tips by email. I can unsubscribe anytime.";
+document.body.insertAdjacentHTML("beforeend", (NL_ON && !/\/admin\//.test(location.pathname) ? `
+<section class="nl" aria-labelledby="nlH"><div class="nl-t"><span class="mono">Newsletter</span><h2 id="nlH">Offers and skin tips, <em>about once a month</em></h2></div>
+  <form class="nl-f" id="nlF" novalidate><div class="nl-row"><input type="email" id="nlE" placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="pill" id="nlB" disabled>Sign up</button></div>
+  <label class="nl-ck"><input type="checkbox" id="nlC"> <span>${NL_TEXT}</span></label><p class="nl-msg" id="nlM" role="status"></p></form></section>` : "") + `
 <footer>
   <div><span class="big"><span class="lg-w"><span class="a" style="color:#f5eee4">sublime</span><span class="b">MEDISPA</span></span></span><br>111 Colonnade Road, Suite 200<br>Nepean, Ontario K2E 7M3<br><a href="tel:+16132247086">(613) 224-7086</a> · <a href="mailto:info@sublimemedispa.com">info@sublimemedispa.com</a></div>
   <div class="f-hrs"><span class="mono">Hours</span><span><i>Sunday</i> <b>Closed</b></span><span><i>Mon – Wed</i> <b>10:00 – 6:00</b></span><span><i>Thu – Fri</i> <b>10:00 – 7:00</b></span><span><i>Saturday</i> <b>10:00 – 5:00</b></span></div>
   <div><span class="mono">Explore</span><a href="treatments.html">Treatments</a><br><a href="concerns.html">Skin concerns</a><br><a href="shop.html">Shop</a><br><a href="about.html">About</a><br><a href="journal.html">Journal</a></div>
   <div><span class="mono">Visit</span><a href="book.html">Book now</a><br><a href="memberships.html">Memberships</a><br><a href="gift-cards.html">Gift cards</a><br><a href="contact.html">Contact</a><br><a href="https://www.instagram.com/sublimemedispa/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/SublimeMediSpa" target="_blank" rel="noopener">Facebook</a></div>
 </footer>
-<div class="fine mono"><span>© 2026 Sublime MediSpa · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="shipping.html">Shipping</a></span><span>Nepean · Ottawa · Since 1992</span></div>
+<div class="fine mono"><span>© 2026 Sublime MediSpa · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="shipping.html">Shipping</a><span id="privChoices" hidden> · <a href="#" onclick="SublimePrivacy&&SublimePrivacy();return false">Privacy choices</a></span></span><span>Nepean · Ottawa · Since 1992</span></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
   <div class="dr-h"><span class="mono">Your bag</span><button class="x" id="bagClose" aria-label="Close bag">×</button></div>
@@ -72,8 +80,8 @@ if (document.body.dataset.chrome === "min") { // Garoa-style: ☰ Menu · wordma
   $("header .in").insertBefore(mb, $("header .in").firstChild);
 }
 mnav.innerHTML = `<button class="x" id="mClose" aria-label="Close menu">×</button>
-  <div class="mn-l">${[["index.html","Home"],["treatments.html","Treatments"],["concerns.html","Skin concerns"],["shop.html","Shop"],["memberships.html","Memberships"],["about.html","About"],["journal.html","Journal"]].map(([h, n], i) => `<a href="${h}" style="--i:${i}">${n}</a>`).join("")}</div>
-  <div class="mn-r"><span class="mono">Visit</span><p>111 Colonnade Road, Suite 200<br>Nepean, Ontario K2E 7M3</p><a href="tel:+16132247086">(613) 224-7086</a><a href="contact.html">Contact</a><a href="packages.html">Packages</a><a href="promotions.html">Promotions</a><a href="gift-cards.html">Gift cards</a><a class="btn light" href="book.html#consult">Book a consultation</a></div>`;
+  <div class="mn-l">${[["index.html","Home"],["treatments.html","Treatments"],["concerns.html","Skin concerns"],["shop.html","Shop"],["packages.html","Packages"],["promotions.html","Promotions"],["gift-cards.html","Gift cards"],["memberships.html","Memberships"],["about.html","About"],["journal.html","Journal"]].map(([h, n], i) => `<a href="${h}" style="--i:${i}">${n}</a>`).join("")}</div>
+  <div class="mn-r"><span class="mono">Visit</span><p>111 Colonnade Road, Suite 200<br>Nepean, Ontario K2E 7M3</p><a href="tel:+16132247086">(613) 224-7086</a><a href="contact.html">Contact</a><a class="btn light" href="book.html#consult">Book a consultation</a></div>`;
 $("#menuBtn").onclick = () => { mnav.classList.add("open"); mnav.setAttribute("aria-hidden", "false") };
 $("#mClose").onclick = () => { mnav.classList.remove("open"); mnav.setAttribute("aria-hidden", "true") };
 
@@ -133,9 +141,9 @@ const PRICE = [/^(.+?)\s*[–-]\s*[–-]\s*[–-]\s*\$\s?([\d,.]+)(.*)$/, /^(.+?
 function priceOf(t) { for (const r of PRICE) { const m = t.match(r); if (m && m[1].length < 80) return [m[1].replace(/[\s–-]+$/, ""), "$" + m[2] + (m[3] ? " " + m[3].replace(/^[\s–-]+/, "") : "")] } return null }
 function renderBlocks(blocks, opts = {}) {
   const skip = new RegExp(opts.skip || "^(Schedule your treatment Today!|Still Have Questions\\?)$", "i");
-  let html = "", list = [], prices = [], first = true;
+  let html = "", list = [], prices = [], first = true, gi = 0;
   const flushList = () => { if (list.length) { html += `<ul class="bl">${list.map(x => `<li>${x}</li>`).join("")}</ul>`; list = [] } };
-  const flushPrices = () => { if (prices.length) { html += `<div class="prices">${prices.map(([n, p]) => `<div><span>${esc(n)}</span><i></i><b>${esc(p)}</b></div>`).join("")}</div>`; prices = [] } };
+  const flushPrices = () => { if (prices.length) { const o = opts.prices && opts.prices[gi++]; if (o) prices = o.filter(r => r.item || r.price).map(r => [r.item, r.price]); if (prices.length) html += `<div class="prices">${prices.map(([n, p]) => `<div><span>${esc(n)}</span><i></i><b>${esc(p)}</b></div>`).join("")}</div>`; prices = [] } };
   /* clean: no images, no "Book Now" stubs, "●" paragraphs become list items, empty headings dropped */
   const bs = blocks.filter(b => b.t !== "img" && b.x.trim() && !/^(Book Now|Book a consultation|​)$/i.test(b.x.trim()))
     .map(b => b.t === "p" && /^[●•▪]\s*/.test(b.x) ? { t: "li", x: b.x.replace(/^[●•▪]\s*/, "") } : b);
@@ -212,6 +220,9 @@ const IMG = {
   "skin-care/dermaplaning": T + "2023_11_dermaplaning3.jpg", "skin-care/celluma-light-therapy": T + "2023_11_celluma2.jpg", "skin-care/visia-skin-analysis": T + "2023_11_VISIA-SKIN-ANALYSIS-1.jpg",
   "injectables": K + "eye.jpg", "laser-treatments": K + "dropper.jpg", "skin-care": K + "cream-white.jpg"
 };
+const SITE = window.SITE || { images: {}, prices: {} };
+for (const [k, v] of Object.entries(SITE.images)) if (k.startsWith("tx:") && v.src) IMG[k.slice(3)] = v.src; // swapped in /admin
+document.querySelectorAll("img[data-slot]").forEach(im => { const v = SITE.images[im.dataset.slot]; if (v && v.src) { im.src = v.src; if (v.alt) im.alt = v.alt } });
 const NAME = Object.fromEntries(Object.values(TX).flat());
 const nameOf = slug => NAME[slug] || (PAGES[slug] ? PAGES[slug].title.split(/[|·–-]/)[0].trim() : slug);
 
@@ -243,4 +254,27 @@ window.S = { $, $$, esc, money, TX, txUrl, IMG, nameOf, VAGARO, VAGARO_LINKS, SQ
   document.addEventListener("mouseleave", () => { c.classList.remove("on"); shown = false });
   addEventListener("pointerdown", () => c.classList.add("down")); addEventListener("pointerup", () => c.classList.remove("down"));
   (function loop() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop) })();
+})();
+
+/* newsletter form */
+(function () {
+  const f = document.getElementById("nlF"); if (!f) return;
+  const NL_TEXT = f.querySelector(".nl-ck span").textContent, e = document.getElementById("nlE"), c = document.getElementById("nlC"), b = document.getElementById("nlB"), m = document.getElementById("nlM");
+  c.addEventListener("change", () => b.disabled = !c.checked);
+  f.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const em = e.value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = "Please enter a valid email."; e.focus(); return }
+    if (!c.checked) { m.textContent = "Tick the box to agree to receive emails."; return }
+    let l = []; try { l = JSON.parse(localStorage.getItem("sublime.subscribers") || "[]") } catch {}
+    const p = location.pathname.split("/").pop(), q = new URLSearchParams(location.search).get("p") || "";
+    const tags = ["Offers"].concat(/laser/.test(q) ? ["Laser"] : /facial|peel|bela|hydra/.test(q) ? ["Facials & peels"] : /inject/.test(q) ? ["Injectables"] : /shop|product/.test(p) ? ["Skin care products"] : []);
+    const ex = l.find(x => x.email === em);
+    if (ex && ex.status === "subscribed") { m.textContent = "You're already on the list. Thank you!"; return }
+    if (ex) { ex.status = "subscribed"; ex.unsubAt = null; ex.at = Date.now(); ex.text = NL_TEXT }
+    else l.unshift({ id: "s" + Math.random().toString(36).slice(2, 8), email: em, tags, source: "Website form", page: p + (q ? "?p=" + q : ""), type: "express", text: NL_TEXT, at: Date.now(), status: "subscribed" });
+    try { localStorage.setItem("sublime.subscribers", JSON.stringify(l)) } catch {}
+    if (window.track) track("newsletter_signup"); // event name only, never the address
+    f.innerHTML = `<p class="nl-done">Thank you. You're on the list.</p>`;
+  });
 })();

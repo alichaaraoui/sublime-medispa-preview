@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400&display=swap" rel="stylesheet">
-<script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=21">
+<script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=26">
 <link rel="stylesheet" href="home.css?v=4">
 </head>
 <body data-page="home" data-chrome="min">
@@ -87,20 +87,14 @@
 
 <script src="content.js"></script>
 <script src="products.js?v=2"></script>
-<script src="shop-config.js?v=1"></script><script src="sublime.js?v=8"></script>
+<script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=2"></script><script src="sublime.js?v=15"></script><script src="track.js?v=2"></script>
 <script src="finder.js"></script>
 <script>
 const {esc,money,PBY,pimg,txUrl,nameOf}=S;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- hero slides: edit this list to rotate what the clinic is promoting ---------- */
-const SLIDES=[
- {tag:"Nepean · Ottawa · Since 1992",title:"Skin care, <i>made</i> personal.",img:"../assets/stock/light.jpg",alt:"Light falling across a woman's face",cta:["Book a free consultation","book.html#consult"],alt2:["Find your treatment","#concerns"]},
- {tag:"November exclusive · Until Nov 30",title:"Black Friday <i>skin & laser</i> event",sub:"BelaGen Glow: Laser Genesis + Bela MD Diamond Glow, $366 (regularly $566).",img:"../assets/tx/2023_11_genesislaser1.jpg",alt:"Laser Genesis treatment",cta:["See all offers","promotions.html"]},
- {tag:"New clients",title:"10% off your <i>first</i> laser treatment",sub:"Laser hair removal with GentleMax Pro Plus and Elite iQ.",img:"../assets/tx/2023_11_laserhairremoval1-1.jpg",alt:"Laser hair removal",cta:["Book now","book.html?t=laser-treatments%2Flaser-hair-removal#consult"]},
- {tag:"12-month membership",title:"Signature Skin <i>Membership</i>",sub:"$295 a month: VISIA, microneedling, Laser Genesis, Bela MD and peels.",img:"../assets/stock/freckles-2.jpg",alt:"Close-up of freckled skin",cta:["See memberships","memberships.html"]},
- {tag:"Holiday gifting · Until Dec 31",title:"Give the gift of <i>radiant</i> skin",sub:"Give $100 and they receive $125. Code SKINCARD.",img:"../assets/stock/cream-white.jpg",alt:"White cream texture",cta:["Buy a gift card","gift-cards.html"]}
-];
+const SLIDES=SITE.slides.map(s=>({tag:SITE.esc(s.tag),title:SITE.rich(s.title),sub:SITE.esc(s.sub),img:s.img,alt:s.alt,cta:[SITE.esc(s.cta),s.link],alt2:s.cta2?[SITE.esc(s.cta2),s.link2]:null})); // edited in /admin → Banners
 const DUR=6500,slidesEl=document.getElementById("slides"),bars=document.getElementById("bars");
 const wordsOf=html=>html.split(/(<i>.*?<\/i>|\s+)/).filter(Boolean).map(w=>/^\s+$/.test(w)?w:`<span class="w"><span>${w}</span></span>`).join("");
 slidesEl.innerHTML=SLIDES.map((s,i)=>`<div class="sl" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}" aria-hidden="${i?"true":"false"}">
