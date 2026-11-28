@@ -896,3 +896,13 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .ct-o b{font:300 clamp(22px,2.4vw,30px)/1.15 Raleway;letter-spacing:-.02em;color:var(--green);word-break:break-word}
 .ct-o small{color:var(--mute);font-size:13px}
 @media(max-width:560px){.ct-o b{font-size:clamp(17px,5.2vw,22px);word-break:normal;overflow-wrap:anywhere}.duo>div{min-width:0}}
+/* phone footer: address and hours full width, links two columns, no mid-line breaks */
+@media(max-width:560px){
+  footer{grid-template-columns:1fr 1fr!important;gap:34px 18px!important}
+  footer>div:nth-child(1),footer>div:nth-child(2){grid-column:1/-1}
+  footer>div{white-space:normal}
+  .fine{flex-direction:column;gap:8px;align-items:flex-start}
+}
+footer .f-hrs>span:not(.mono){display:flex;justify-content:space-between;gap:16px;max-width:260px}
+footer .f-hrs i{font-style:normal}footer .f-hrs b{font-weight:inherit;white-space:nowrap}
+body:has(.drawer.on) .toast{opacity:0!important;pointer-events:none}

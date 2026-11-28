@@ -51,11 +51,11 @@ document.body.insertAdjacentHTML("afterbegin", `
 document.body.insertAdjacentHTML("beforeend", `
 <footer>
   <div><span class="big"><span class="lg-w"><span class="a" style="color:#f5eee4">sublime</span><span class="b">MEDISPA</span></span></span><br>111 Colonnade Road, Suite 200<br>Nepean, Ontario K2E 7M3<br><a href="tel:+16132247086">(613) 224-7086</a> · <a href="mailto:info@sublimemedispa.com">info@sublimemedispa.com</a></div>
-  <div><span class="mono">Hours</span>Sunday · Closed<br>Mon – Wed · 10:00 – 6:00<br>Thu – Fri · 10:00 – 7:00<br>Saturday · 10:00 – 5:00</div>
+  <div class="f-hrs"><span class="mono">Hours</span><span><i>Sunday</i> <b>Closed</b></span><span><i>Mon – Wed</i> <b>10:00 – 6:00</b></span><span><i>Thu – Fri</i> <b>10:00 – 7:00</b></span><span><i>Saturday</i> <b>10:00 – 5:00</b></span></div>
   <div><span class="mono">Explore</span><a href="treatments.html">Treatments</a><br><a href="concerns.html">Skin concerns</a><br><a href="shop.html">Shop</a><br><a href="about.html">About</a><br><a href="journal.html">Journal</a></div>
   <div><span class="mono">Visit</span><a href="book.html">Book now</a><br><a href="memberships.html">Memberships</a><br><a href="gift-cards.html">Gift cards</a><br><a href="contact.html">Contact</a><br><a href="https://www.instagram.com/sublimemedispa/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/SublimeMediSpa" target="_blank" rel="noopener">Facebook</a></div>
 </footer>
-<div class="fine mono"><span>© 2026 Sublime MediSpa · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="shipping.html">Shipping</a></span><span>Prototype · placeholder photos from Unsplash</span></div>
+<div class="fine mono"><span>© 2026 Sublime MediSpa · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="shipping.html">Shipping</a></span><span>Nepean · Ottawa · Since 1992</span></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
   <div class="dr-h"><span class="mono">Your bag</span><button class="x" id="bagClose" aria-label="Close bag">×</button></div>
@@ -83,7 +83,7 @@ const PBY = Object.fromEntries(PRODUCTS.map(p => [p.h, p]));
 const pimg = p => `../assets/shop-clean/${p.img.replace(/\.\w+$/, ".png")}`; // normalised cutouts, one size + padding
 let bag = store.get("sublime-bag2", {});
 const drawer = $("#drawer"), scrim = $("#scrim");
-const openBag = () => { drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false") };
+const openBag = () => { $("#toast").classList.remove("on"); drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false") };
 const closeBag = () => { drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden", "true") };
 /* checkout: create a real Shopify cart from the bag, then go to her Shopify checkout */
 async function checkout() {
