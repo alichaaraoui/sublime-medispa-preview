@@ -60,7 +60,7 @@ document.body.insertAdjacentHTML("beforeend", `
 <aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
   <div class="dr-h"><span class="mono">Your bag</span><button class="x" id="bagClose" aria-label="Close bag">×</button></div>
   <div class="dr-b" id="bagLines"></div>
-  <div class="dr-f"><div class="row"><span>Subtotal</span><b id="bagSub">$0.00</b></div><small>Taxes and shipping calculated at checkout. Prices in CAD. Free pickup at the clinic.</small><button class="btn" disabled title="Opens Shopify checkout. Not connected in the prototype.">Checkout</button></div>
+  <div class="dr-f"><div class="row"><span>Subtotal</span><b id="bagSub">$0.00</b></div><small>Taxes and shipping calculated at checkout. Prices in CAD. Free pickup at the clinic.</small><button class="btn" id="checkout" type="button">Checkout</button><span class="co-err" id="coErr" role="status"></span></div>
 </aside>
 <div class="toast mono" id="toast" role="status"></div>`);
 
@@ -85,11 +85,28 @@ let bag = store.get("sublime-bag2", {});
 const drawer = $("#drawer"), scrim = $("#scrim");
 const openBag = () => { drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false") };
 const closeBag = () => { drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden", "true") };
+/* checkout: create a real Shopify cart from the bag, then go to her Shopify checkout */
+async function checkout() {
+  const hs = Object.keys(bag).filter(h => PBY[h] && PBY[h].vid), btn = $("#checkout"), err = $("#coErr");
+  if (!hs.length) return; err.textContent = ""; btn.disabled = true; btn.textContent = "Opening checkout…";
+  const lines = hs.map(h => ({ merchandiseId: "gid://shopify/ProductVariant/" + PBY[h].vid, quantity: bag[h] }));
+  const permalink = () => `https://${(window.SHOPIFY || {}).domain || "shop.sublimemedispa.com"}/cart/` + hs.map(h => PBY[h].vid + ":" + bag[h]).join(",");
+  try {
+    const C = window.SHOPIFY; if (!C) throw 0;
+    const r = await fetch(`https://${C.domain}/api/${C.api}/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": C.token },
+      body: JSON.stringify({ query: "mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l}){cart{checkoutUrl} userErrors{message}}}", variables: { l: lines } }) });
+    const d = await r.json(), c = d.data && d.data.cartCreate;
+    if (c && c.userErrors && c.userErrors.length) { err.textContent = c.userErrors[0].message; btn.disabled = false; btn.textContent = "Checkout"; return }
+    if (!c || !c.cart) throw 0;
+    location.href = c.cart.checkoutUrl;
+  } catch (e) { location.href = permalink() }
+}
+$("#checkout").onclick = checkout;
 $("#bagBtn").onclick = openBag; $("#bagClose").onclick = closeBag; scrim.onclick = closeBag;
 addEventListener("keydown", e => { if (e.key === "Escape") { closeBag(); mnav.classList.remove("open") } });
 function renderBag() {
   const hs = Object.keys(bag).filter(h => PBY[h]);
-  $("#bagN").textContent = hs.reduce((a, h) => a + bag[h], 0); $("#bagBtn").classList.toggle("has", hs.length > 0);
+  $("#bagN").textContent = hs.reduce((a, h) => a + bag[h], 0); $("#checkout").disabled = !hs.length; $("#bagBtn").classList.toggle("has", hs.length > 0);
   $("#bagSub").textContent = money(hs.reduce((a, h) => a + bag[h] * PBY[h].price, 0));
   $("#bagLines").innerHTML = hs.length ? hs.map(h => { const p = PBY[h]; return `<div class="li"><a class="st" href="product.html?p=${encodeURIComponent(h)}"><img src="${pimg(p)}" alt=""></a><div><span class="mono">${esc(p.v)}</span><b>${esc(p.t)}</b><div class="qty"><button data-d="${esc(h)}" aria-label="One less">−</button><span>${bag[h]}</span><button data-u="${esc(h)}" aria-label="One more">+</button></div></div><div class="pr">${money(bag[h] * p.price)}</div></div>` }).join("")
     : `<div class="empty">Your bag is empty.<br><a class="ul" href="shop.html">Visit the shop</a></div>`;
@@ -99,6 +116,7 @@ function renderBag() {
 const save = () => { store.set("sublime-bag2", bag); renderBag() };
 let tt;
 function addToBag(h, q = 1) {
+  if (PBY[h] && PBY[h].avail === false) return;
   if (!PBY[h]) return; bag[h] = (bag[h] || 0) + q; save();
   const t = $("#toast"); t.innerHTML = `${esc(PBY[h].t)} added · <u style="cursor:pointer" id="tView">View bag</u>`; t.classList.add("on"); $("#tView").onclick = openBag;
   clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400);
@@ -108,7 +126,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-add]
 renderBag();
 
 /* product card (hairline cell) */
-const pcard = p => `<div class="p"><a class="st" href="product.html?p=${encodeURIComponent(p.h)}"><img loading="lazy" src="${pimg(p)}" alt="${esc(p.t)}"></a><div class="m"><span class="mono">${esc(p.v)}</span><b>${esc(p.t)}</b><div class="row"><span>${money(p.price)}</span><button class="add" data-add="${esc(p.h)}">+ Add to bag</button></div></div></div>`;
+const pcard = p => `<div class="p"><a class="st" href="product.html?p=${encodeURIComponent(p.h)}"><img loading="lazy" src="${pimg(p)}" alt="${esc(p.t)}"></a><div class="m"><span class="mono">${esc(p.v)}</span><b>${esc(p.t)}</b><div class="row"><span>${money(p.price)}</span>${p.avail===false?`<span class="soldout">Sold out</span>`:`<button class="add" data-add="${esc(p.h)}">+ Add to bag</button>`}</div></div></div>`;
 
 /* ---------- content renderer: her page blocks → editorial typography ---------- */
 const PRICE = [/^(.+?)\s*[–-]\s*[–-]\s*[–-]\s*\$\s?([\d,.]+)(.*)$/, /^(.+?)\s+[–-]\s+\$\s?([\d,.]+)$/, /^(.+?)\s*\/\s*\$\s?([\d,.]+)$/, /^(.+?)\s+\$\s?([\d,.]+)$/];

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=12">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=13">
 <title>Product · Sublime MediSpa</title><meta name="description" content=""></head>
 <body data-page="shop"><main id="main"></main>
-<script src="content.js"></script><script src="products.js"></script><script src="sublime.js?v=2"></script>
+<script src="content.js"></script><script src="products.js?v=2"></script><script src="shop-config.js?v=1"></script><script src="sublime.js?v=4"></script>
 <script>
 const {PRODUCTS,PBY,pcard,esc,money,pimg,addToBag}=S;
 const p=PBY[new URLSearchParams(location.search).get("p")]||PRODUCTS[0];
@@ -25,5 +25,5 @@ document.getElementById("main").innerHTML=`
  </div></section>
 ${rel.length?`<div class="sec-label"><h2>You may <em>also like</em></h2><a class="mono ul" href="shop.html">Shop all</a></div><section class="grid">${rel.map(pcard).join("")}</section>`:""}`;
 const qn=document.getElementById("qn");document.getElementById("qm").onclick=()=>{q=Math.max(1,q-1);qn.textContent=q};document.getElementById("qp").onclick=()=>{q++;qn.textContent=q};
-document.getElementById("add").onclick=()=>addToBag(p.h,q);
+document.getElementById("add").onclick=()=>addToBag(p.h,q);if(p.avail===false){const a=document.getElementById("add");a.disabled=true;a.textContent="Sold out";a.style.opacity=".5"}
 </script></body></html>

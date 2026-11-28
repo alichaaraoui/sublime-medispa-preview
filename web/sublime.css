@@ -858,3 +858,7 @@ body[data-chrome="min"] header .r .btn{height:32px;padding:0 15px;font-size:10px
 .phead:has(.img) .t{padding-top:clamp(40px,6vh,70px)!important;padding-bottom:clamp(40px,6vh,70px)!important}
 @media(max-width:700px){.phead:has(.img){min-height:clamp(320px,52svh,420px)!important}}
 .phead.side:has(.img){min-height:0!important}
+/* shop: sold out + checkout message */
+.soldout{font:600 10px Raleway;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.co-err{display:block;margin-top:8px;font-size:13px;color:#b4583f}
+#checkout:disabled{opacity:.5;cursor:default}
