@@ -972,3 +972,21 @@ header .r .btn,body[data-chrome="min"] header .r .btn{height:46px;padding:0 26px
 .art .side .card a.ul[href^="tel:"]{text-transform:none;letter-spacing:0}
 footer>div,footer .f-hrs span,footer .f-hrs i,footer .f-hrs b{font-size:var(--p-box)!important;line-height:1.75}footer .big{font-size:26px!important}
 .consent .pill,.consent .pill-x{white-space:nowrap;letter-spacing:.06em}
+.art .body .acc-b p,.art .body .acc-b li{font-size:var(--p)!important;line-height:1.75}
+/* no breadcrumb line above page titles (Ali, Nov 28) */
+.crumbs{display:none!important}
+/* treatment pages: text column keeps one width, so folding sections do not jump wider when opened */
+.art .body{width:100%;box-sizing:border-box}.art .body>details.acc{width:100%;box-sizing:border-box}
+/* menu panel: Visit details bigger (Ali, Nov 28) */
+.mnav .mn-r{gap:12px}
+.mnav .mn-r .mono{font-size:13px}
+.mnav .mn-r p,.mnav .mn-r a{font-size:20px!important;line-height:1.5}
+.mnav .mn-r a[href^="tel:"]{font-size:30px!important;font-weight:400}
+.mnav .mn-r .btn{height:56px;padding:0 32px;font-size:13.5px!important;margin-top:22px}
+@media(max-width:760px){.mnav .mn-r p,.mnav .mn-r a{font-size:18px!important}.mnav .mn-r a[href^="tel:"]{font-size:26px!important}}
+/* bottom line of the footer: smaller */
+.fine,.fine a,.fine span{font-size:10.5px!important;letter-spacing:.16em}
+.fine{padding-top:18px;padding-bottom:18px}
+/* the word "Menu" next to the icon: bigger (Ali, Nov 28) */
+body[data-chrome="min"] .min-menu,.min-menu{font-size:17.5px!important;gap:14px}
+@media(max-width:560px){body[data-chrome="min"] .min-menu{font-size:0!important}}
