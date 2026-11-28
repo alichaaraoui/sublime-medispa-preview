@@ -11,7 +11,7 @@ window.SUBLIME_TRACK = false; // preview copy: no analytics (there is no /api/e 
   const flush = () => { clearTimeout(qt); qt = null; if (!Q.length) return; const body = JSON.stringify({ e: Q.splice(0, 50) });
     try { if (!(navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], { type: "application/json" })))) fetch("/api/e", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }) } catch {}
     if (Q.length) flush() };
-  if (!LOCAL) { addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush() }); addEventListener("pagehide", flush) }
+  if (!LOCAL) { document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush() }); addEventListener("pagehide", flush) }
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
   const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);

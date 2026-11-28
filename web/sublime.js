@@ -28,7 +28,7 @@ const txUrl = slug => slug === "sugared" ? SQUARE_MAGGIE : `treatment.html?p=${e
 const page = document.body.dataset.page || "";
 const navLink = (href, label, key) => `<a href="${href}" class="${page === key ? "on" : ""}">${label}</a>`;
 document.body.insertAdjacentHTML("afterbegin", `
-<div class="ann mono">New clients · 10% off your first laser treatment<a class="ul" href="book.html">Book now</a></div>
+<div class="ann mono">New clients · 10% off your first treatment<a class="ul" href="book.html">Book now</a></div>
 <header id="hdr"><div class="in">
   <nav class="mono main-nav" aria-label="Main">
     <div class="dd"><a href="treatments.html" class="${page === "treatments" ? "on" : ""}">Treatments</a>
