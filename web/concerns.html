@@ -2,16 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skin concerns · Sublime MediSpa</title><meta name="description" content="Acne, pigmentation, fine lines, rosacea, scarring and more: how Sublime MediSpa treats 19 skin concerns.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=48"><link rel="stylesheet" href="home.css?v=4"></head>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=55"><link rel="stylesheet" href="home.css?v=4"></head>
 <body data-page="concerns"><main>
 <section class="phead green solo"><div class="t"><h1>Rediscover your <em>confidence</em></h1><p id="pageLead"></p></div></section>
 <section class="h-row" id="concerns" style="padding-top:20px">
   <div class="row-h"><span class="eyebrow">Skin concern finder</span><h2>What would you like <i>to improve?</i></h2></div>
   <div class="row" id="crow" aria-label="Skin concerns"></div>
-  <div class="row-f"><span>Drag or scroll · tap a concern</span><a class="ul-link" href="#all">All 19 below</a></div>
+  <div class="row-f"><span class="hint"><span class="ar" aria-hidden="true">←</span> <span class="lg">Scroll sideways to see more concerns</span><span class="sm">Scroll sideways for more</span> <span class="ar" aria-hidden="true">→</span></span><a class="ul-link" href="#all">All 19 below</a></div>
 </section>
-<div class="sec-label" id="all"><h2>All <em>19 concerns</em></h2><span class="mono">From acne to keratosis pilaris</span></div>
-<section class="cx"><nav id="cnav" aria-label="Concerns"></nav><div id="rows"></div></section>
+<div class="sec-label" id="all"><h2>All <em>19 concerns</em></h2><span class="hint click"><span class="lg">Click a concern in the list to see it</span><span class="sm">Choose a concern below to see it</span></span></div>
+<section class="cx"><div class="csel" id="csel"><button class="cs-btn" id="csBtn" aria-haspopup="listbox" aria-expanded="false"><span class="cs-th" id="csTh"></span><span class="cs-n" id="csN"></span><span class="cs-ch" aria-hidden="true"></span></button><div class="cs-list" id="csList" role="listbox" aria-label="Skin concerns" hidden></div></div><nav id="cnav" aria-label="Concerns"></nav><div id="rows"></div></section>
 </main>
 <!-- concern sheet -->
 <div class="sheet-scrim" id="shScrim"></div>
@@ -48,9 +48,20 @@ document.getElementById("cnav").innerHTML=C.map(c=>`<a href="#${id(c.n)}">${esc(
 document.getElementById("rows").innerHTML=C.map((c,i)=>`<article class="crow" id="${id(c.n)}"><div class="t fx"><span class="n">${String(i+1).padStart(2,"0")} / ${C.length}</span><h3>${esc(c.n)}</h3>${c.tag?`<span class="tag">${esc(c.tag)}</span>`:""}<p>${esc(c.p.replace(/^\([^)]*\)\s*/,""))}</p>
   <span class="mono" style="margin-top:8px">How we treat it</span><div class="pills">${c.s.map(s=>`<a href="${txUrl(s)}">${esc(S.nameOf(s))}</a>`).join("")}${c.extra.map(t=>`<a href="book.html#consult">${esc(t.replace("Treeatments","Treatments"))}</a>`).join("")}<a href="book.html#consult" style="border-color:var(--gold)">Free consultation →</a></div></div>
   <div class="ph"><img loading="lazy" src="${img(c.n)}" alt="${esc(c.n)}"></div></article>`).join("");
-/* nav highlight */
-const links=[...document.querySelectorAll("#cnav a")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
-document.querySelectorAll(".crow").forEach(r=>io.observe(r));
+/* side list switches the view: one concern shown at a time, no scrolling through all 19 (Ali, Nov 28) */
+const links=[...document.querySelectorAll("#cnav a")],rows=[...document.querySelectorAll(".crow")];
+/* phone: a custom dropdown (photo + name per concern) instead of the plain system picker */
+const csBtn=document.getElementById("csBtn"),csList=document.getElementById("csList");
+csList.innerHTML=rows.map((r,i)=>`<button role="option" data-h="#${r.id}"><span class="cs-th" style="background-image:url('${img(C[i].n)}')"></span><span>${esc(C[i].n)}</span><span class="cs-ok" aria-hidden="true">✓</span></button>`).join("");
+const csOpen=o=>{csList.hidden=!o;csBtn.setAttribute("aria-expanded",o);document.getElementById("csel").classList.toggle("open",o);if(o){const on=csList.querySelector(".on");on&&on.scrollIntoView({block:"center"})}};
+csBtn.onclick=e=>{e.stopPropagation();csOpen(csList.hidden)};
+csList.onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;history.replaceState(null,"",b.dataset.h);show(b.dataset.h);csOpen(false)};
+document.addEventListener("click",e=>{if(!e.target.closest("#csel"))csOpen(false)});addEventListener("keydown",e=>{if(e.key==="Escape")csOpen(false)});
+const show=h=>{const k=Math.max(0,rows.findIndex(r=>"#"+r.id===h));
+  [...csList.children].forEach((b,i)=>{b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});document.getElementById("csN").textContent=C[k].n;document.getElementById("csTh").style.backgroundImage=`url('${img(C[k].n)}')`;rows.forEach((r,i)=>{r.hidden=i!==k;if(i===k)r.querySelectorAll(".fx").forEach(e=>e.classList.add("in"))});links.forEach((a,i)=>a.classList.toggle("on",i===k))};
+document.getElementById("cnav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();history.replaceState(null,"",a.hash);show(a.hash);
+  const top=document.querySelector(".cx").getBoundingClientRect().top;if(top<0||innerWidth<900)document.querySelector(".cx").scrollIntoView({behavior:"smooth",block:"start"})});
+addEventListener("hashchange",()=>show(location.hash));
+show(location.hash);
 S.watch();
 </script></body></html>

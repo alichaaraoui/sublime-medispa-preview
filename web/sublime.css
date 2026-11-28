@@ -1050,3 +1050,32 @@ body[data-page="treatments"] .cards .tx .go{padding-top:4px;font-size:10px}
 .phead h1.aq{font:300 clamp(26px,2.9vw,42px)/1.3 Raleway,sans-serif!important;letter-spacing:-.015em;font-style:italic;max-width:640px}
 .phead .aq-by{color:var(--gold-d)!important;font-size:12px!important;margin:14px 0 0}
 .phead p.cred{margin-top:14px}.phead p.cred b{font-weight:600;color:var(--green)}
+.cx .crow[hidden]{display:none!important}.cx{scroll-margin-top:70px}
+/* clearer instructions on the concern finder (Ali, Nov 28) */
+.row-f .hint{font:500 14.5px Raleway,sans-serif;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.row-f .hint .ar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(22,44,34,.2);font-size:13px;color:var(--gold-d)}
+.sec-label .hint.click{font:500 15px Raleway,sans-serif;color:var(--gold-d);letter-spacing:0;text-transform:none}
+.sec-label .hint .sm{display:none}
+@media(max-width:900px){.sec-label .hint .lg{display:none}.sec-label .hint .sm{display:inline}}
+@media(max-width:600px){.row-f .hint{font-size:13px}.row-f .hint .ar{width:24px;height:24px}}
+/* phone: custom concern dropdown (Ali, Nov 28) */
+.csel{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){
+  .cx nav{display:none!important}
+  .csel{display:block;position:relative;padding:4px 16px 18px;z-index:5}
+  .cs-btn{width:100%;display:flex;align-items:center;gap:12px;height:62px;padding:0 20px 0 8px;border-radius:40px;background:#fff;border:1px solid rgba(22,44,34,.14);box-shadow:0 6px 22px -14px rgba(22,44,34,.35);color:var(--green);text-align:left;cursor:pointer}
+  .cs-th{flex:none;width:46px;height:46px;border-radius:50%;background:#e9dfcf center/cover no-repeat}
+  .cs-n{flex:1;font:500 17px Raleway,sans-serif}
+  .cs-ch{width:9px;height:9px;border-right:1.7px solid var(--green);border-bottom:1.7px solid var(--green);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--ease)}
+  .csel.open .cs-ch{transform:rotate(-135deg) translate(-2px,-2px)}
+  .cs-list{position:absolute;left:16px;right:16px;top:72px;max-height:min(62vh,520px);overflow:auto;background:#fff;border-radius:22px;padding:8px;box-shadow:0 24px 60px -20px rgba(22,44,34,.45);border:1px solid rgba(22,44,34,.08);animation:csIn .28s var(--ease) both;overscroll-behavior:contain}
+  .cs-list button{width:100%;display:flex;align-items:center;gap:12px;padding:7px 12px 7px 7px;border-radius:16px;background:none;border:0;text-align:left;font:500 15.5px Raleway,sans-serif;color:var(--green);cursor:pointer}
+  .cs-list button .cs-th{width:38px;height:38px}
+  .cs-list button span:nth-child(2){flex:1}
+  .cs-list button .cs-ok{opacity:0;color:var(--gold-d);font-size:16px}
+  .cs-list button.on{background:#f5eee4}.cs-list button.on .cs-ok{opacity:1}
+  .cs-list button:active{background:#efe6d6}
+}
+@keyframes csIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.row-f .hint .sm{display:none}@media(max-width:600px){.row-f .hint .lg{display:none}.row-f .hint .sm{display:inline}.row-f .hint .ar:first-child{display:none}}
