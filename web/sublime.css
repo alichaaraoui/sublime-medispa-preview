@@ -862,3 +862,30 @@ body[data-chrome="min"] header .r .btn{height:32px;padding:0 15px;font-size:10px
 .soldout{font:600 10px Raleway;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .co-err{display:block;margin-top:8px;font-size:13px;color:#b4583f}
 #checkout:disabled{opacity:.5;cursor:default}
+/* book: real Vagaro booking (two free consultations) */
+.bk-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bk-opt{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#f8f3ec;border-radius:var(--r);padding:28px;transition:transform .5s var(--ease),background .3s}
+.bk-opt:hover{transform:translateY(-4px);background:#f3ebdf}
+.bk-opt b{font:300 clamp(34px,4vw,50px)/1 Raleway;letter-spacing:-.03em;color:var(--green)}
+.bk-opt p{color:var(--mute);font-size:15px;flex:1}
+.bk-opt .btn{margin-top:6px}
+.bk-how{text-align:center;color:var(--mute);font-size:14px;margin:22px auto 0;max-width:520px}.bk-how b{color:var(--green);font-weight:600}
+.bk-widget{margin-top:24px;border-radius:var(--r);overflow:hidden;background:#fff}
+@media(max-width:640px){.bk-pick{grid-template-columns:1fr}.bk-opt{padding:22px}}
+.bk-widget{background:#fff;border-radius:var(--r);padding:clamp(8px,2vw,18px);min-height:420px}
+.bk-widget .vagaro iframe{width:100%!important;max-width:100%!important;border:0}
+.bk-widget .vagaro>a,.bk-widget .vagaro p>a{font-size:11px!important;color:#aaa!important}
+/* book: clean choices + full-screen Vagaro panel */
+button.bk-opt{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.vg-sheet{position:fixed;inset:0;z-index:300;background:#f5eee4;display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+.vg-sheet.open{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
+.vg-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,3vw,32px);background:var(--deep);color:#f5eee4}
+.vg-bar .mono{color:#ead7b0;display:block;margin-bottom:4px}.vg-bar b{font:300 clamp(22px,2.4vw,30px)/1.1 Raleway;letter-spacing:-.02em}
+.vg-x{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(245,238,228,.14);color:#f5eee4;font-size:24px;line-height:1;transition:background .3s}
+.vg-x:hover{background:var(--gold);color:#162c22}
+.vg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(10px,2vw,24px)}
+.vg-body .vagaro{max-width:760px;margin:0 auto!important;background:#fff;border-radius:var(--r);padding:8px!important}
+.vg-body .vagaro iframe{width:100%!important;max-width:100%!important;border:0}
+.vg-body .vagaro p,.vg-body .vagaro>a{font-size:11px!important}
+.vg-alt{text-align:center;color:var(--mute);font-size:13px;margin:18px auto 8px}
+html.sheet-open,html.sheet-open body{overflow:hidden}
