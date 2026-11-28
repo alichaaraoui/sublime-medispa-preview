@@ -22,10 +22,17 @@ window.SUBLIME_TRACK = false; // preview copy: no analytics (there is no /api/e 
     if (consent() || /\/admin\//.test(location.pathname)) return;
     const b = document.createElement("div");
     b.className = "consent"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Privacy choices");
-    b.innerHTML = `<p>We use our own anonymous analytics to improve this site. No ads, no selling data, and never anything you type. <a class="ul" href="privacy.html">Privacy</a></p>
-      <div><button class="pill-x" data-c="essential">Essential only</button><button class="pill" data-c="all">Allow analytics</button></div>`;
-    b.addEventListener("click", e => { const c = e.target.closest("[data-c]"); if (!c) return; set(CK, { v: c.dataset.c, at: Date.now() }); b.remove(); if (c.dataset.c === "all") ev("consent_given") });
+    b.innerHTML = `<p><span class="c-long">We use our own anonymous analytics to improve this site. No ads, no selling data, and never anything you type.</span><span class="c-short">Anonymous analytics only, never ads.</span> <a class="ul" href="privacy.html">Privacy</a></p>
+      <div><button class="pill-x" data-c="essential">Essential only</button><button class="pill" data-c="all">Allow</button></div>`;
+    b.addEventListener("click", e => { const c = e.target.closest("[data-c]"); if (!c) return; set(CK, { v: c.dataset.c, at: Date.now() }); b.classList.add("bye"); setTimeout(() => b.remove(), 400); if (c.dataset.c === "all") ev("consent_given") });
     document.body.appendChild(b);
+  }
+  // don't cover the first screen: show once they start scrolling, or after 6 seconds
+  function bannerLater() {
+    if (consent() || /\/admin\//.test(location.pathname)) return;
+    let shown = false; const go = () => { if (shown) return; shown = true; removeEventListener("scroll", onS); banner() };
+    const onS = () => { if (scrollY > innerHeight * .35) go() };
+    addEventListener("scroll", onS, { passive: true }); setTimeout(go, 6000);
   }
   window.SublimePrivacy = () => { try { localStorage.removeItem(CK) } catch {} banner() };
 
@@ -59,7 +66,7 @@ window.SUBLIME_TRACK = false; // preview copy: no analytics (there is no /api/e 
   /* ---------- what gets recorded ---------- */
   addEventListener("DOMContentLoaded", () => {
     if (/\/admin\//.test(location.pathname)) return;
-    banner(); ev("pageview"); const pc = document.getElementById("privChoices"); if (pc) pc.hidden = false;
+    bannerLater(); ev("pageview"); const pc = document.getElementById("privChoices"); if (pc) pc.hidden = false;
     const q = new URLSearchParams(location.search);
     if (/treatment\.html$/.test(location.pathname) && q.get("p")) ev("treatment_view", { t: q.get("p") });
     // scroll depth

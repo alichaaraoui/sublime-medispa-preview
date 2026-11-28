@@ -265,3 +265,10 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
 .h-float.seen .f.b{transition-delay:.08s}.h-float.seen .f.c{transition-delay:.16s}.h-float.seen .f.d{transition-delay:.24s}.h-float.seen .f.e{transition-delay:.32s}
 @media(max-width:700px){.h-float.seen .f{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.h-float .f{transition:none!important}}
+
+/* tighter spacing (Ali, Nov 28): less empty space around "Treatments for every skin" and the statement */
+.h-float{min-height:88vh;padding:70px 20px}
+.h-words{padding:70px clamp(20px,8vw,150px) 60px;gap:32px}
+.h-best{padding-top:clamp(40px,5vw,70px)}
+.h-row{padding-bottom:10px}
+@media(max-width:700px){.h-float{min-height:auto;padding:60px 16px}.h-words{padding:56px 18px 48px}}
