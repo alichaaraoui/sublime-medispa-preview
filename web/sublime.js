@@ -10,7 +10,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- site map: every page on her current site ---------- */
 const TX = {
-  "Laser & light": [["laser-treatments/laser-hair-removal","Laser Hair Removal"],["laser-treatments/laser-hair-removal/candela-gentlemax-pro-plus","GentleMax Pro Plus"],["laser-treatments/laser-hair-removal/elite-iq","Elite iQ"],["laser-treatments/limelight-ipl-photo-rejuvenation","LimeLight IPL"],["laser-treatments/laser-genesis","Laser Genesis"],["laser-treatments/2d-skin-rejuvenation","2D Skin Rejuvenation"],["laser-treatments/gentlemax-pro-plus-5g-lifting","GentleMax 5G Lifting"],["laser-treatments/laser-vein-removal","Laser Vein Removal"],["laser-treatments/skin-rejuvenation","Skin Rejuvenation"]],
+  "Laser & light": [["laser-treatments/laser-hair-removal","Laser Hair Removal"],["laser-treatments/laser-hair-removal/candela-gentlemax-pro-plus","GentleMax Pro Plus"],["laser-treatments/limelight-ipl-photo-rejuvenation","LimeLight IPL"],["laser-treatments/laser-genesis","Laser Genesis"],["laser-treatments/2d-skin-rejuvenation","2D Skin Rejuvenation"],["laser-treatments/laser-vein-removal","Laser Vein Removal"],["laser-treatments/skin-rejuvenation","Skin Rejuvenation"]],
   "Skin care": [["skin-care/cosmelan-peel-depigmenting-melasma-treatment","Cosmelan Peel"],["skin-care/skinpen-microneedling","SkinPen Microneedling"],["skin-care/bela-md","BELA MD"],["skin-care/facials","Facials"],["skin-care/fire-ice-facial","Fire & Ice Facial"],["skin-care/chemical-peels","Chemical Peels"],["skin-care/perfect-derma-peel","Perfect Derma Peel"],["skin-care/afa-peels","AFA Peels"],["skin-care/dermaplaning","Dermaplaning"],["skin-care/celluma-light-therapy","Celluma Light Therapy"],["skin-care/visia-skin-analysis","VISIA Skin Analysis"]],
   "More": [["injectables","Injectables"],["sugared","Sugared by Maggie"]]
 };
@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML("afterbegin", `
   <nav class="mono main-nav" aria-label="Main">
     <div class="dd"><a href="treatments.html" class="${page === "treatments" ? "on" : ""}">Treatments</a>
       <div class="mega"><div class="mega-in">${Object.entries(TX).map(([g, l]) => `<div><span class="mono">${g}</span>${l.map(([s, n]) => `<a href="${txUrl(s)}">${n}</a>`).join("")}</div>`).join("")}
-        <div class="mega-cta"><span class="mono">Not sure?</span><b>Start with a free consultation and VISIA skin analysis.</b><a class="btn" href="book.html#consult">Book a consultation</a></div></div></div></div>
+        <div class="mega-cta"><span class="mono">Not sure?</span><b>Start with a free consultation.</b><a class="btn" href="book.html#consult">Book a consultation</a></div></div></div></div>
     ${navLink("concerns.html", "Skin concerns", "concerns")}${navLink("shop.html", "Shop", "shop")}
     <div class="dd"><a href="memberships.html" class="${["memberships","packages","promotions","gift-cards"].includes(page) ? "on" : ""}">Offers</a>
       <div class="mega small"><div class="mega-in">${[["memberships.html","Memberships"],["packages.html","Treatment packages"],["promotions.html","Promotions"],["gift-cards.html","Gift cards"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}</div></div></div>
@@ -60,8 +60,8 @@ document.body.insertAdjacentHTML("beforeend", (NL_ON && !/\/admin\//.test(locati
 <footer>
   <div><span class="big"><span class="lg-w"><span class="a" style="color:#f5eee4">sublime</span><span class="b">MEDISPA</span></span></span><br>111 Colonnade Road, Suite 200<br>Nepean, Ontario K2E 7M3<br><a href="tel:+16132247086">(613) 224-7086</a> · <a href="mailto:info@sublimemedispa.com">info@sublimemedispa.com</a></div>
   <div class="f-hrs"><span class="mono">Hours</span><span><i>Sunday</i> <b>Closed</b></span><span><i>Mon – Wed</i> <b>10:00 – 6:00</b></span><span><i>Thu – Fri</i> <b>10:00 – 7:00</b></span><span><i>Saturday</i> <b>10:00 – 5:00</b></span></div>
-  <div><span class="mono">Explore</span><a href="treatments.html">Treatments</a><br><a href="concerns.html">Skin concerns</a><br><a href="shop.html">Shop</a><br><a href="about.html">About</a><br><a href="journal.html">Journal</a></div>
-  <div><span class="mono">Visit</span><a href="book.html">Book now</a><br><a href="memberships.html">Memberships</a><br><a href="gift-cards.html">Gift cards</a><br><a href="contact.html">Contact</a><br><a href="https://www.instagram.com/sublimemedispa/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/SublimeMediSpa" target="_blank" rel="noopener">Facebook</a></div>
+  <div><span class="mono">Explore</span><a href="treatments.html">Treatments</a><br><a href="concerns.html">Skin concerns</a><br><a href="shop.html">Shop</a><br><a href="memberships.html">Memberships</a><br><a href="gift-cards.html">Gift cards</a><br><a href="promotions.html">Promotions</a><br><a href="about.html">About</a><br><a href="journal.html">Journal</a></div>
+  <div><span class="mono">Visit</span><a href="book.html">Book now</a><br><a href="contact.html">Contact</a><br><a href="https://www.instagram.com/sublimemedispa/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/SublimeMediSpa" target="_blank" rel="noopener">Facebook</a></div>
 </footer>
 <div class="fine mono"><span>© 2026 Sublime MediSpa · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="shipping.html">Shipping</a><span id="privChoices" hidden> · <a href="#" onclick="SublimePrivacy&&SublimePrivacy();return false">Privacy choices</a></span></span><span>Nepean · Ottawa · Since 1992</span></div>
 <div class="scrim" id="scrim"></div>
@@ -94,6 +94,8 @@ const drawer = $("#drawer"), scrim = $("#scrim");
 const openBag = () => { $("#toast").classList.remove("on"); drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false") };
 const closeBag = () => { drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden", "true") };
 /* checkout: create a real Shopify cart from the bag, then go to her Shopify checkout */
+// anonymous visitor id (only if they allowed analytics), so Studio can tell which site visits led to an order
+const vidAttr = () => { try { const c = JSON.parse(localStorage.getItem("sublime.consent") || "null"), v = JSON.parse(localStorage.getItem("sublime.vid") || "null"); return c && c.v === "all" && v ? [{ key: "_vid", value: String(v) }] : [] } catch { return [] } };
 async function checkout() {
   const hs = Object.keys(bag).filter(h => PBY[h] && PBY[h].vid), btn = $("#checkout"), err = $("#coErr");
   if (!hs.length) return; err.textContent = ""; btn.disabled = true; btn.textContent = "Opening checkout…";
@@ -102,7 +104,7 @@ async function checkout() {
   try {
     const C = window.SHOPIFY; if (!C) throw 0;
     const r = await fetch(`https://${C.domain}/api/${C.api}/graphql.json`, { method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": C.token },
-      body: JSON.stringify({ query: "mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l}){cart{checkoutUrl} userErrors{message}}}", variables: { l: lines } }) });
+      body: JSON.stringify({ query: "mutation($l:[CartLineInput!]!,$a:[AttributeInput!]){cartCreate(input:{lines:$l,attributes:$a}){cart{checkoutUrl} userErrors{message}}}", variables: { l: lines, a: vidAttr() } }) });
     const d = await r.json(), c = d.data && d.data.cartCreate;
     if (c && c.userErrors && c.userErrors.length) { err.textContent = c.userErrors[0].message; btn.disabled = false; btn.textContent = "Checkout"; return }
     if (!c || !c.cart) throw 0;

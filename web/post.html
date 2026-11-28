@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=26">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet"><script src="intro.js"></script><link rel="stylesheet" href="sublime.css?v=30">
 <title>Journal · Sublime MediSpa</title><meta name="description" content=""></head>
 <body data-page="journal"><main id="main"></main>
-<script src="content.js"></script><script src="products.js?v=2"></script><script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=2"></script><script src="sublime.js?v=15"></script><script src="track.js?v=2"></script><script src="posts.js"></script>
+<script src="content.js?v=2"></script><script src="products.js?v=2"></script><script src="shop-config.js?v=1"></script><script src="site-defaults.js?v=1"></script><script src="live-content.js"></script><script src="site-content.js?v=2"></script><script src="sublime.js?v=17"></script><script src="track.js?v=2"></script><script src="posts.js"></script>
 <script>
 const {esc,txUrl,nameOf}=S;const PAGES=window.PAGES||{};const P=window.POSTS||[];
 const s=new URLSearchParams(location.search).get("p");const i=Math.max(0,P.findIndex(p=>p.s===s));const p=P[i];
@@ -27,7 +27,7 @@ else{document.title=p.title+" · Sublime MediSpa";document.querySelector('meta[n
  main.innerHTML=`<section class="phead solo"><div class="t"><span class="crumbs"><a href="index.html">Home</a> / <a href="journal.html">Journal</a> / ${fmt(p.date)}</span><h1 style="max-width:980px">${esc(p.title)}</h1><p>${esc(p.desc)}</p></div></section>
  <div class="post-hero"><img src="${img(p)}" alt=""></div>
  <article class="post-body">${body(p.blocks)}
-  <div class="art" style="border:0;margin-top:40px"><div class="side" style="border:0"><div class="card" style="position:static;margin:0"><span class="mono">Free consultation</span><b>Not sure what your skin needs?</b><p>Start with a VISIA skin analysis and an honest plan.</p><a class="btn" href="book.html#consult">Book a consultation</a></div></div></div></article>
+  <div class="art" style="border:0;margin-top:40px"><div class="side" style="border:0"><div class="card" style="position:static;margin:0"><span class="mono">Free consultation</span><b>Not sure what your skin needs?</b><p>Start with a free consultation and an honest plan.</p><a class="btn" href="book.html#consult">Book a consultation</a></div></div></div></article>
  <section class="duo">${pv?`<a href="post.html?p=${encodeURIComponent(pv.s)}" style="padding:36px 24px;display:flex;flex-direction:column;gap:10px"><span class="mono">← Newer</span><b style="font:300 24px/1.2 Raleway;color:var(--green)">${esc(pv.title)}</b></a>`:"<div></div>"}
  ${nx?`<a href="post.html?p=${encodeURIComponent(nx.s)}" style="padding:36px 24px;display:flex;flex-direction:column;gap:10px;text-align:right;border-left:1px solid var(--line)"><span class="mono">Older →</span><b style="font:300 24px/1.2 Raleway;color:var(--green)">${esc(nx.title)}</b></a>`:"<div></div>"}</section>`}
 </script></body></html>

@@ -933,3 +933,42 @@ body:has(.drawer.on) .toast{opacity:0!important;pointer-events:none}
 .nl-msg{margin:0;font-size:12.5px;color:#a33a2b;min-height:1px}.nl-done{margin:0;font:300 20px Raleway,sans-serif;color:var(--green)}
 @media(max-width:800px){.nl{grid-template-columns:1fr;padding:44px 20px}.nl-row{flex-direction:column}.nl-row .pill{width:100%}}
 
+
+/* =====================================================================
+   Readability pass (Cherine's notes, Nov 28): one paragraph size everywhere,
+   bigger text in the green boxes, bigger phone numbers, Book button and menu icon.
+   ===================================================================== */
+:root{--p:17px;--p-box:15.5px;--p-small:14px}
+@media(max-width:700px){:root{--p:16px;--p-box:15px}}
+/* body text: same font, size and spacing on every page */
+body{font-size:var(--p)}
+main p:not(.mono):not(.serif):not(.note),main li,main dd,.body p,.art .body>p,.crow p,.duo p,.pdp .desc,.phead p,.bl li,.faq p,.faq details>div,.how p,.four p,.tier p,.h-end p,.ct-o small{font-family:Raleway,system-ui,sans-serif;font-size:var(--p);line-height:1.75;font-weight:400}
+.prices div{font-size:var(--p)}
+/* small text on cards never below 14px */
+.item p,.item small,.li small,.p .m small,.offer p,.offer small,.tier small,.card small,.crumbs{font-size:max(var(--p-small),1em)}
+/* green boxes */
+.art .side .card p,.mission p:not(.serif),.four.green p,.tier.hi p,.tier.hi .bl li,.duo .green p,.how .txt p,.mega-cta b,.mnav .mn-r,.mnav .mn-r p{font-size:var(--p-box);line-height:1.65}
+footer,footer a,.fine{font-size:var(--p-box)}
+.fine{font-size:13px}
+/* phone numbers: bigger wherever they sit in a green box */
+.art .side .card a[href^="tel:"],footer a[href^="tel:"],.mnav .mn-r a[href^="tel:"],.mission a[href^="tel:"],.four.green a[href^="tel:"]{font-size:21px!important;font-weight:500;letter-spacing:0;color:#f5eee4}
+/* header Book button */
+header .r .btn,body[data-chrome="min"] header .r .btn{height:46px;padding:0 26px;font-size:12.5px;letter-spacing:.12em}
+@media(max-width:560px){header .r .btn,body[data-chrome="min"] header .r .btn{height:40px;padding:0 18px}}
+/* menu icon (two lines, top left) */
+.min-menu{font-size:14.5px!important;gap:12px}
+.burger{gap:7px}.burger i{width:32px;height:1.6px}.burger i+i{width:22px}.min-menu:hover .burger i+i{width:32px}
+@media(max-width:560px){.burger i{width:28px}.burger i+i{width:19px}}
+/* intro logo: the lines draw in thin, then swell wide */
+#intro .in-s path{stroke-width:1.2;transition:stroke-dashoffset 1.05s cubic-bezier(.45,0,.2,1),stroke-width 1s cubic-bezier(.4,0,.2,1)}
+#intro.go .in-s path{stroke-width:7}
+#intro.go .in-s .a1{transition-delay:.1s,.55s}#intro.go .in-s .a2{transition-delay:.2s,.65s}#intro.go .in-s .a3{transition-delay:.95s,1.35s}#intro.go .in-s .a4{transition-delay:1.05s,1.45s}
+@media(prefers-reduced-motion:reduce){#intro .in-s path{stroke-width:7}}
+/* green side box on treatment pages: facts, buttons and page links */
+.art .side .card .facts span,.art .side .card .facts b{font-size:15px}
+.art .side .card .toc a{font-size:15px;line-height:1.5}
+.art .side .card .btn{font-size:12.5px;height:46px}
+.art .side .card .mono,.mission .mono,footer .mono{font-size:12px}
+.art .side .card a.ul[href^="tel:"]{text-transform:none;letter-spacing:0}
+footer>div,footer .f-hrs span,footer .f-hrs i,footer .f-hrs b{font-size:var(--p-box)!important;line-height:1.75}footer .big{font-size:26px!important}
+.consent .pill,.consent .pill-x{white-space:nowrap;letter-spacing:.06em}
