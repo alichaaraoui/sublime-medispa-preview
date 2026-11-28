@@ -1079,3 +1079,10 @@ body[data-page="treatments"] .cards .tx .go{padding-top:4px;font-size:10px}
 }
 @keyframes csIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .row-f .hint .sm{display:none}@media(max-width:600px){.row-f .hint .lg{display:none}.row-f .hint .sm{display:inline}.row-f .hint .ar:first-child{display:none}}
+/* scroll hint sits right above the row, centred, plain arrows (Ali, Nov 28) */
+.row-hint{text-align:center;margin:0 0 14px;font:500 14.5px Raleway,sans-serif!important;color:var(--green);display:flex;justify-content:center;align-items:center;gap:10px}
+.row-hint>span:first-child,.row-hint>span:last-child{color:var(--gold-d);font-size:17px}
+.row-hint .sm{display:none}
+.row-f{justify-content:flex-end}
+@media(max-width:600px){.row-hint{font-size:13.5px!important}.row-hint .lg{display:none}.row-hint .sm{display:inline}}
+.h-row .row-f{justify-content:flex-end}
