@@ -1,7 +1,7 @@
 /* Sublime MediSpa · shared editorial design system (from the approved home page) */
 
 /* Built from Ali's picks: serif + italic, mono labels, warm cream, hairline grids, photo-led. Her green for actions. */
-:root{--bg:#f5eee4;--cell:#faf6ef;--line:#dcc9a4;--ink:#24493a;--mute:#5f6b62;--green:#24493a;--gold:#c9a86a;--gold-d:#9a7b45;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{--bg:#f5eee4;--cell:#faf6ef;--line:#dcc9a4;--ink:#162c22;--mute:#5f6b62;--green:#162c22;--gold:#c9a86a;--gold-d:#9a7b45;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 14px/1.7 Raleway,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -454,7 +454,7 @@ header nav a.on{color:var(--green);box-shadow:inset 0 -2px 0 var(--gold)}
 .gc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .gc>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px}
 .gc>div:last-child{border-right:0}
-.gc .card-v{aspect-ratio:1.6;background:linear-gradient(135deg,#24493a,#2c5444 60%,#3d6655);color:#f5eee4;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -22px rgba(22,44,34,.6);transition:transform .5s var(--ease)}
+.gc .card-v{aspect-ratio:1.6;background:linear-gradient(135deg,#162c22,#1f3a2d 60%,#2c4a3b);color:#f5eee4;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -22px rgba(22,44,34,.6);transition:transform .5s var(--ease)}
 .gc>div:hover .card-v{transform:translateY(-4px) rotate(-1deg)}
 .gc .card-v .lg-w{font-size:15px}.gc .card-v b{font:300 34px/1 Raleway;color:var(--gold)}
 .gc .v{font-size:13px;color:var(--mute)}.gc .v b{color:var(--gold-d);font-weight:600}
@@ -758,15 +758,15 @@ html.has-cursor .ring{display:none!important}
   .pop{min-width:210px}.fstate{padding:16px 14px}
 }
 
-/* ===== accent green (11/27): buttons and small accents use her lighter green #24493a,
-   all greens now #24493a ===== */
-:root{--accent:#24493a;--accent-h:#1c3b2f}
+/* ===== accent green (11/27): buttons and small accents use her lighter green #162c22,
+   all greens now #162c22 ===== */
+:root{--accent:#162c22;--accent-h:#0e1f17}
 .btn:not(.light),header .r .btn,.p .m .add,.plus,.pill-x:hover span,.chip.on,.fbar .ink,.pop button.on,.cursor.label::before,.tier:not(.hi) .btn,.four:not(.green) .btn,.duo>div:not(.green) .btn,.art .body .btn{background:var(--accent)!important;border-color:var(--accent)!important}
 .btn:not(.light):hover,header .r .btn:hover,.p .m .add:hover,.plus:hover{background:var(--accent-h)!important}
 .sh-tx .links a:hover,.h-best .bnav button:hover,.pdp .q button:hover{background:var(--accent)!important}
 .map{margin:0 20px 20px;border-radius:var(--r);overflow:hidden;height:min(60vh,480px);background:var(--cell)}.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.12)}@media(max-width:860px){.map{margin:0 10px 10px}}
 
-/* ===== two greens (11/27): buttons + text = #24493a; big green moments = her original deep #162c22 ===== */
+/* ===== two greens (11/27): buttons + text = #162c22; big green moments = her original deep #162c22 ===== */
 :root{--deep:#162c22}
 html.intro::before,#intro,.mnav,.mission,footer,.fine,.how .txt,.mega-cta,.art .side .card,.tier.hi,.four.green>div,.duo>.green,.duo .green,.phead.green:has(.img),.ann{background:var(--deep)!important}
 .gc .card-v{background:linear-gradient(135deg,#162c22,#1f3a2d 60%,#2c4a3b)!important}
@@ -829,3 +829,32 @@ body[data-chrome="min"] header .r .btn{height:32px;padding:0 15px;font-size:10px
 .bk-mn button{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--green);font-size:18px;line-height:1;transition:background .25s,opacity .25s}
 .bk-mn button:hover:not(:disabled){background:var(--accent);color:#f5eee4}
 .bk-mn button:disabled{opacity:.3;cursor:default}
+/* ===== 11/27 later: all greens back to her original #162c22 ===== */
+/* buttons: text always centred, and never green-on-green */
+.btn,.chip,.pill,.pill-x,.tbtn,.ghost{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.btn:not(.light),header .r .btn,.tier:not(.hi) .btn,.four:not(.green) .btn,.duo>div:not(.green) .btn,.art .body .btn,.phead .btn:not(.light){color:#f5eee4!important}
+.btn.light{color:var(--green)!important}
+/* buttons on the dark green panels: cream button, green text, so they stand out */
+.art .side .card .btn,.mission .btn,.mega-cta .btn,.tier.hi .btn,.four.green .btn,.duo>.green .btn,.duo .green .btn,.how .txt .btn,footer .btn,.mnav .btn,.ann .btn{background:#f5eee4!important;border-color:#f5eee4!important;color:#162c22!important}
+.art .side .card .btn:hover,.mission .btn:hover,.mega-cta .btn:hover,.tier.hi .btn:hover,.four.green .btn:hover,.duo .green .btn:hover,.how .txt .btn:hover,footer .btn:hover,.mnav .btn:hover,.ann .btn:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:#162c22!important}
+/* treatment pages: sections fold open/closed */
+.art .body>details.acc{border-radius:var(--r);background:var(--cell);margin:0 0 10px;scroll-margin-top:90px}
+.art .body>details.acc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font:300 clamp(20px,2vw,26px)/1.2 Raleway;letter-spacing:-.02em;color:var(--green)}
+.art .body>details.acc>summary::-webkit-details-marker{display:none}
+.art .body>details.acc>summary i{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;position:relative;transition:transform .4s var(--ease),background .3s}
+.art .body>details.acc>summary i::before,.art .body>details.acc>summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--green);transform:translate(-50%,-50%)}
+.art .body>details.acc>summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.art .body>details.acc[open]>summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.art .body>details.acc>summary:hover i{background:var(--gold)}
+.art .body>details.acc .acc-b{padding:0 24px 22px}
+.art .body>details.acc .acc-b>*:first-child{margin-top:0}
+.art .body>details.acc .acc-b p{font-size:16px;line-height:1.65;margin:0 0 12px}
+.art .body>details.acc .prices{background:#fff}
+.art .body>details.acc[open] .acc-b{animation:accIn .45s var(--ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.art .body>details.acc>summary{padding:16px 18px}.art .body>details.acc .acc-b{padding:0 18px 18px}}
+/* inner-page photo heroes: shorter, so the content starts sooner */
+.phead:has(.img){min-height:clamp(340px,46vh,480px)!important}
+.phead:has(.img) .t{padding-top:clamp(40px,6vh,70px)!important;padding-bottom:clamp(40px,6vh,70px)!important}
+@media(max-width:700px){.phead:has(.img){min-height:clamp(320px,52svh,420px)!important}}
+.phead.side:has(.img){min-height:0!important}

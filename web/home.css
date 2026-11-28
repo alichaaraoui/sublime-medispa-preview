@@ -231,11 +231,11 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
 
 /* reviews carousel */
 .rv-stage{display:grid;width:100%;max-width:1040px}
-.rv{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .9s var(--ease),visibility 0s .9s}
-.rv.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .1s,transform .9s var(--ease) .1s,visibility 0s}
-.rv blockquote{font:300 clamp(26px,3.2vw,48px)/1.22 Raleway;letter-spacing:-.025em;color:var(--green)}
-.rv blockquote i{color:var(--gold-d)}
-.rv cite{font:600 10.5px Raleway;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.rvw{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .9s var(--ease),visibility 0s .9s}
+.rvw.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .1s,transform .9s var(--ease) .1s,visibility 0s}
+.rvw blockquote{font:300 clamp(26px,3.2vw,48px)/1.22 Raleway;letter-spacing:-.025em;color:var(--green)}
+.rvw blockquote i{color:var(--gold-d)}
+.rvw cite{font:600 10.5px Raleway;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .rv-nav{display:flex;align-items:center;gap:14px;margin-top:6px}
 .rv-nav>button{width:40px;height:40px;border-radius:50%;background:var(--cell);color:var(--green);transition:background .3s,color .3s}
 .rv-nav>button:hover{background:var(--accent);color:#f5eee4}
