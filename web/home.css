@@ -256,3 +256,12 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
   .cc:active .im img{transform:scale(.97)}
   .row-f{padding:16px 16px 0}.row-f span{font-size:12px}
 }
+
+/* floating photos stay hidden until you scroll to them; nothing peeks under the hero card */
+.h-hero{position:relative;z-index:3}
+.h-float{margin-top:24px}
+.h-float .f{opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+.h-float.seen .f{opacity:1;visibility:visible;transition:opacity 1.1s var(--ease),visibility 0s}
+.h-float.seen .f.b{transition-delay:.08s}.h-float.seen .f.c{transition-delay:.16s}.h-float.seen .f.d{transition-delay:.24s}.h-float.seen .f.e{transition-delay:.32s}
+@media(max-width:700px){.h-float.seen .f{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.h-float .f{transition:none!important}}

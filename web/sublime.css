@@ -771,3 +771,61 @@ html.has-cursor .ring{display:none!important}
 html.intro::before,#intro,.mnav,.mission,footer,.fine,.how .txt,.mega-cta,.art .side .card,.tier.hi,.four.green>div,.duo>.green,.duo .green,.phead.green:has(.img),.ann{background:var(--deep)!important}
 .gc .card-v{background:linear-gradient(135deg,#162c22,#1f3a2d 60%,#2c4a3b)!important}
 .phead.side .chip{background:var(--cell)!important;color:var(--green)!important;backdrop-filter:none}.phead.side .chip:hover{background:var(--accent)!important;color:#f5eee4!important}.phead.side .chips{justify-content:flex-start}
+
+/* header: burger · logo centred · Book + bag icon at the far right (all sizes) */
+body[data-chrome="min"] header .r{gap:6px!important;justify-self:end;align-items:center}
+body[data-chrome="min"] header .r .btn{order:1}
+body[data-chrome="min"] .bag-btn{order:2;position:relative;width:42px;height:42px;display:grid;place-items:center;font-size:0!important;letter-spacing:0!important;padding:0;border-radius:50%;transition:background .3s}
+body[data-chrome="min"] .bag-btn:hover{background:rgba(36,73,58,.08)}
+.bag-ic{display:none}
+body[data-chrome="min"] .bag-ic{display:block;width:23px;height:23px;fill:none;stroke:var(--green);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+body[data-chrome="min"] .bag-btn #bagN{position:absolute;top:4px;right:3px;width:16px;height:16px;border:0;border-radius:50%;background:var(--gold);color:#fff;font:600 9px/16px Raleway;text-align:center;display:none}
+body[data-chrome="min"] .bag-btn.has #bagN{display:block}
+@media(max-width:560px){
+  body[data-chrome="min"] header .in{grid-template-columns:1fr auto 1fr!important;gap:8px}
+  body[data-chrome="min"] header .logo{justify-self:center}
+  body[data-chrome="min"] header .r{gap:2px!important}
+  body[data-chrome="min"] header .r .btn{height:34px;padding:0 14px;font-size:10px}
+  body[data-chrome="min"] .bag-btn{width:38px;height:38px}
+  body[data-chrome="min"] .lg-w{font-size:17px}
+}
+/* smaller Book pill in the header */
+body[data-chrome="min"] header .r .btn{height:32px;padding:0 15px;font-size:10px;letter-spacing:.12em}
+@media(max-width:560px){body[data-chrome="min"] header .r .btn{height:28px;padding:0 11px;font-size:9px;letter-spacing:.1em}}
+/* book: direct free-consultation booking */
+.bk-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.bk-mo{font-size:13px;color:var(--mute)}
+.bk-days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.bk-days::-webkit-scrollbar{display:none}
+.bk-days button{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:14px;background:#fff;color:var(--ink);scroll-snap-align:start;transition:background .25s,color .25s}
+.bk-days button small{font:600 9.5px Raleway;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bk-days button b{font:300 24px/1.1 Raleway}
+.bk-days button.on{background:var(--accent);color:#f5eee4}.bk-days button.on small{color:#ead7b0}
+.bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;border-radius:14px;transition:box-shadow .3s}
+.bk-times.need{box-shadow:0 0 0 2px #b4583f}
+.bk-times button{height:42px;border-radius:40px;background:#fff;font:500 13px Raleway;color:var(--ink);transition:background .25s,color .25s}
+.bk-times button:hover{background:#efe6d6}
+.bk-times button.on{background:var(--accent);color:#f5eee4}
+.bk-ok{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:10px 0}
+.bk-ok h3{font:300 clamp(30px,4vw,46px)/1.05 Raleway;letter-spacing:-.03em;color:var(--green)}
+.bk-ok h3 em{color:var(--gold-d)}
+.bk-ok p{color:var(--mute);max-width:440px}
+.bk input,.bk select,.bk textarea{background:#fff!important;border:1px solid transparent!important;border-radius:12px;height:46px;padding:0 14px;margin-top:6px;font:400 15px Raleway;color:var(--ink);width:100%}
+.bk input:focus{outline:none;border-color:var(--accent)!important}
+.bk .two{gap:12px}
+.bk-sum{font-size:14px;color:var(--mute);margin-top:6px}.bk-sum b{color:var(--green);font-weight:600}
+.bk .btn{width:100%;justify-content:center}
+@media(max-width:560px){.bk .two{grid-template-columns:1fr 1fr}}
+.bk[hidden],.bk-ok[hidden]{display:none!important}
+/* booking section: one clean column, no side panel */
+.bk-wrap{max-width:720px;margin:0 auto;padding:clamp(60px,8vw,110px) 20px}
+.bk-top{text-align:center;display:flex;flex-direction:column;gap:14px;margin-bottom:34px}
+.bk-top h2{font:300 clamp(36px,5vw,64px)/1 Raleway;letter-spacing:-.035em;color:var(--green)}
+.bk-top h2 em{color:var(--gold-d)}
+.bk-wrap>div:last-child{background:#f8f3ec;border-radius:var(--r);padding:clamp(20px,3vw,34px)}
+@media(max-width:560px){.bk-wrap{padding:56px 12px}.bk-top{margin-bottom:22px}}
+.bk-mn{display:flex;align-items:center;gap:6px}
+.bk-mn b{font:500 14px Raleway;color:var(--green);min-width:120px;text-align:center}
+.bk-mn button{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--green);font-size:18px;line-height:1;transition:background .25s,opacity .25s}
+.bk-mn button:hover:not(:disabled){background:var(--accent);color:#f5eee4}
+.bk-mn button:disabled{opacity:.3;cursor:default}

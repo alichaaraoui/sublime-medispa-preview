@@ -68,6 +68,7 @@ document.body.insertAdjacentHTML("beforeend", `
 const mnav = $("#mnav");
 if (document.body.dataset.chrome === "min") { // Garoa-style: ☰ Menu · wordmark · Book + Bag
   const mb = $("#menuBtn"); mb.innerHTML = `<span class="burger" aria-hidden="true"><i></i><i></i></span>Menu`; mb.classList.add("min-menu");
+  $("#bagBtn").insertAdjacentHTML("afterbegin", `<svg class="bag-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>`); $("#bagBtn").setAttribute("aria-label", "Open bag");
   $("header .in").insertBefore(mb, $("header .in").firstChild);
 }
 mnav.innerHTML = `<button class="x" id="mClose" aria-label="Close menu">×</button>
@@ -88,7 +89,7 @@ $("#bagBtn").onclick = openBag; $("#bagClose").onclick = closeBag; scrim.onclick
 addEventListener("keydown", e => { if (e.key === "Escape") { closeBag(); mnav.classList.remove("open") } });
 function renderBag() {
   const hs = Object.keys(bag).filter(h => PBY[h]);
-  $("#bagN").textContent = hs.reduce((a, h) => a + bag[h], 0);
+  $("#bagN").textContent = hs.reduce((a, h) => a + bag[h], 0); $("#bagBtn").classList.toggle("has", hs.length > 0);
   $("#bagSub").textContent = money(hs.reduce((a, h) => a + bag[h] * PBY[h].price, 0));
   $("#bagLines").innerHTML = hs.length ? hs.map(h => { const p = PBY[h]; return `<div class="li"><a class="st" href="product.html?p=${encodeURIComponent(h)}"><img src="${pimg(p)}" alt=""></a><div><span class="mono">${esc(p.v)}</span><b>${esc(p.t)}</b><div class="qty"><button data-d="${esc(h)}" aria-label="One less">−</button><span>${bag[h]}</span><button data-u="${esc(h)}" aria-label="One more">+</button></div></div><div class="pr">${money(bag[h] * p.price)}</div></div>` }).join("")
     : `<div class="empty">Your bag is empty.<br><a class="ul" href="shop.html">Visit the shop</a></div>`;
