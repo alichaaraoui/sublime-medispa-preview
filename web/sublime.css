@@ -889,3 +889,10 @@ button.bk-opt{text-align:left;font:inherit;color:inherit;cursor:pointer;width:10
 .vg-body .vagaro p,.vg-body .vagaro>a{font-size:11px!important}
 .vg-alt{text-align:center;color:var(--mute);font-size:13px;margin:18px auto 8px}
 html.sheet-open,html.sheet-open body{overflow:hidden}
+/* contact: real ways to reach the clinic */
+.ct{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ct-o{display:flex;flex-direction:column;gap:4px;background:#f8f3ec;border-radius:var(--r);padding:20px 22px;transition:transform .4s var(--ease),background .3s}
+.ct-o:hover{transform:translateY(-3px);background:#f1e8db}
+.ct-o b{font:300 clamp(22px,2.4vw,30px)/1.15 Raleway;letter-spacing:-.02em;color:var(--green);word-break:break-word}
+.ct-o small{color:var(--mute);font-size:13px}
+@media(max-width:560px){.ct-o b{font-size:clamp(17px,5.2vw,22px);word-break:normal;overflow-wrap:anywhere}.duo>div{min-width:0}}
