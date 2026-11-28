@@ -942,7 +942,7 @@ body:has(.drawer.on) .toast{opacity:0!important;pointer-events:none}
 @media(max-width:700px){:root{--p:16px;--p-box:15px}}
 /* body text: same font, size and spacing on every page */
 body{font-size:var(--p)}
-main p:not(.mono):not(.serif):not(.note),main li,main dd,.body p,.art .body>p,.crow p,.duo p,.pdp .desc,.phead p,.bl li,.faq p,.faq details>div,.how p,.four p,.tier p,.h-end p,.ct-o small{font-family:Raleway,system-ui,sans-serif;font-size:var(--p);line-height:1.75;font-weight:400}
+:where(main) :where(p,li,dd),.body p,.art .body>p,.crow p,.duo p,.pdp .desc,.phead p,.bl li,.faq p,.faq details>div,.how p,.four p,.tier p,.h-end p,.ct-o small{font-family:Raleway,system-ui,sans-serif;font-size:var(--p);line-height:1.75;font-weight:400}
 .prices div{font-size:var(--p)}
 /* small text on cards never below 14px */
 .item p,.item small,.li small,.p .m small,.offer p,.offer small,.tier small,.card small,.crumbs{font-size:max(var(--p-small),1em)}
@@ -990,3 +990,10 @@ footer>div,footer .f-hrs span,footer .f-hrs i,footer .f-hrs b{font-size:var(--p-
 /* the word "Menu" next to the icon: bigger (Ali, Nov 28) */
 body[data-chrome="min"] .min-menu,.min-menu{font-size:17.5px!important;gap:14px}
 @media(max-width:560px){body[data-chrome="min"] .min-menu{font-size:0!important}}
+/* body text that sits in specific layouts: same reading size as everywhere else */
+.split2 .bd p,.h-float .mid p,.post-body p,.post-body li{font-size:var(--p)!important;line-height:1.75}
+.tier p.sm,.tier .sm{font-size:15.5px!important;line-height:1.6}
+.four.green p{font-size:var(--p-box)!important;line-height:1.65}
+/* treatment / package cards: short descriptions */
+.tx>p,a .tx p,.item .tx p{font-size:15px!important;line-height:1.6}
+.bk-how{font-size:15px!important}
