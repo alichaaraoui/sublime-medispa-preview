@@ -272,3 +272,6 @@ body[data-chrome="min"] .main-nav,body[data-chrome="min"] header .r .hide{displa
 .h-best{padding-top:clamp(40px,5vw,70px)}
 .h-row{padding-bottom:10px}
 @media(max-width:700px){.h-float{min-height:auto;padding:60px 16px}.h-words{padding:56px 18px 48px}}
+
+/* slider sub-line: 16px on phones too (Ali, Nov 28) */
+@media(max-width:900px){.h-hero .sub{font-size:16px!important}}
